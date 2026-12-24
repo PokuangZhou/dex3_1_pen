@@ -1,0 +1,42 @@
+[workspace]
+name = "dex3-1-pen"
+version = "0.1.0"
+description = "Reinforcement learning of in-hand pen spinning with a Unitree Dex3-1, built on mjlab and MuJoCo Warp."
+license = "Apache-2.0"
+channels = ["https://prefix.dev/conda-forge"]
+# glibc floor 2.34: several wheels of the training environment are manylinux_2_34.
+platforms = [{ platform = "linux-64", glibc = "2.34" }]
+
+[dependencies]
+python = "3.11.*"
+pytest = ">=9.0"
+setuptools = ">=69"  # builds this package without isolation
+wheel = "*"
+ruff = ">=0.6,<1"
+libstdcxx-ng = ">=15.2.0,<16"
+
+[feature.train.pypi-options]
+no-build-isolation = ["wuji-mjlab"]
+
+[feature.train.pypi-dependencies]
+wuji-mjlab = { path = ".", editable = true }
+mjlab = { version = "==1.6.0", extras = ["cu128"] }
+rsl-rl-lib = "==5.4.2"
+onnxruntime = ">=1.24.4, <2"
+# Only the cu128 index may supply torch and torchvision: the PyPI wheels are built for CUDA 12.6 and lack Blackwell support.
+torch = { version = ">=2.7.0,<2.8", index = "https://download.pytorch.org/whl/cu128" }
+torchvision = { version = ">=0.22,<0.23", index = "https://download.pytorch.org/whl/cu128" }
+warp-lang = ">=1.14,<2"
+scipy = ">=1.15,<2"
+# pin <2: trimesh mesh.show() incompatible with pyglet 2.x (as of trimesh 4.12)
+pyglet = ">=1.5,<2"
+
+[feature.train.tasks]
+train = { cmd = "python scripts/train/train_rsl_rl.py", description = "Train a task with rsl_rl (append --task and overrides)" }
+play = { cmd = "python scripts/play/play_rsl_rl.py", description = "Play/infer from rsl_rl checkpoint" }
+list-envs = { cmd = "python scripts/list_envs.py", description = "List tasks (pass --all to include upstream examples)" }
+export-onnx = { cmd = "python -m wuji_mjlab.rl.onnx_export", description = "Export an rsl_rl checkpoint to <run dir>/policy.onnx (append <model_N.pt>)" }
+dex3-grasp-bank = { cmd = "python -m wuji_mjlab.tasks.pen_spin.tooling.build_grasp_bank", description = "Rebuild the stored start grasps of the Dex3-1 pen-spin task (CPU; needed after changing the hand, pen or contact model)" }
+
+[environments]
+default = { features = ["train"], solve-group = "default" }

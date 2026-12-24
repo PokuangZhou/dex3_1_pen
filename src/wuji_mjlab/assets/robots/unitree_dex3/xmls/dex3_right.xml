@@ -1,0 +1,97 @@
+<!-- Unitree Dex3-1 right hand. Source, licence and the values that are estimates: ../SOURCE.md
+
+  Palm frame: +x from the wrist to the fingertips, +y the palm normal (the side the digits
+  close toward), +z toward the index finger.
+
+  Collision bits. The pen (contype 1, conaffinity 2) meets every hand geom through conaffinity
+  bit 1. Bit 4: thumb against index and middle. Bit 8: distal links against the palm. -->
+<mujoco model="dex3_1_right">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true" />
+  <default>
+    <default class="dex3">
+      <joint type="hinge" damping="0.05" armature="0.005" frictionloss="0.02" />
+      <position kp="1.5" kv="0.15" inheritrange="1" forcerange="-1.4 1.4" />
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" rgba="0.22 0.22 0.24 1" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" contype="0" conaffinity="1" group="3" density="0" condim="4" priority="1" friction="0.8 0.005 0.0001" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2" rgba="0.3 0.5 0.7 0.4" />
+        <default class="thumb"><geom contype="4" /></default>
+        <default class="thumb_distal"><geom contype="12" /></default>
+        <default class="finger"><geom conaffinity="5" /></default>
+        <default class="finger_distal"><geom contype="8" conaffinity="5" /></default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <mesh name="palm" file="right_hand_palm_link.STL" maxhullvert="64" />
+    <mesh name="thumb_0" file="right_hand_thumb_0_link.STL" maxhullvert="32" />
+    <mesh name="thumb_1" file="right_hand_thumb_1_link.STL" maxhullvert="48" />
+    <mesh name="thumb_2" file="right_hand_thumb_2_link.STL" maxhullvert="64" />
+    <mesh name="finger_0" file="right_hand_finger_0_link.STL" maxhullvert="48" />
+    <mesh name="finger_1" file="right_hand_finger_1_link.STL" maxhullvert="64" />
+  </asset>
+  <worldbody>
+    <body name="right_hand_palm_link" childclass="dex3">
+      <inertial pos="0.06214634836 0.00050869656 -0.00058171093" mass="0.37283854" fullinertia="0.00027535181027 0.00053951827219 0.00039623390907 0.00001595519465 -0.0000024216189 0.00000042279435" />
+      <geom name="palm_visual" class="visual" mesh="palm" />
+      <geom name="palm_col" class="collision" mesh="palm" conaffinity="9" />
+      <geom name="wrist_col_0" class="collision" type="cylinder" fromto="-0.076 0 0 -0.002 0 0" size="0.033" />
+      <geom name="wrist_col_1" class="collision" type="capsule" fromto="-0.08 0 0 -0.3 0 0" size="0.036" />
+      <body name="right_hand_thumb_0_link" pos="0.0255 0 0">
+        <inertial pos="-0.0008842458 0.00863407079 0.00094429336" mass="0.08623657" fullinertia="0.00001602919238 0.00001451795012 0.00001637877663 -0.00000010683177 0.00000016728875 0.00000051094752" />
+        <joint name="right_hand_thumb_0_joint" axis="0 1 0" range="-1.04719755 1.04719755" />
+        <geom name="thumb_0_visual" class="visual" mesh="thumb_0" />
+        <geom name="thumb_0_col" class="collision" mesh="thumb_0" />
+        <body name="right_hand_thumb_1_link" pos="-0.0025 0.0193 0">
+          <inertial pos="-0.00082788768 0.03547435774 -0.0003808996" mass="0.0588507" fullinertia="0.00001274699945 0.00000601573947 0.00001234543582 0.00000050770784 0.0000001608885 0.00000027839003" />
+          <joint name="right_hand_thumb_1_joint" axis="0 0 1" range="-1.04719755 0.61086523" />
+          <geom name="thumb_1_visual" class="visual" mesh="thumb_1" />
+          <geom name="thumb_1_col" class="thumb" mesh="thumb_1" />
+          <body name="right_hand_thumb_2_link" pos="0 0.0458 0">
+            <inertial pos="-0.00171735242 0.02628192939 0.00010778879" mass="0.02030626" fullinertia="0.00000461267817 0.00000153561368 0.00000386625776 0.0000000342213 -0.00000000823881 0.00000002549885" />
+            <joint name="right_hand_thumb_2_joint" axis="0 0 1" range="-1.74532925 0" />
+            <geom name="thumb_2_visual" class="visual" mesh="thumb_2" />
+            <geom name="thumb_2_col" class="thumb_distal" mesh="thumb_2" />
+            <geom name="thumb_pad_col" class="thumb_distal" type="sphere" size="0.006" pos="-0.001686 0.044935 -0.003661" />
+          </body>
+        </body>
+      </body>
+      <body name="right_hand_index_0_link" pos="0.0777 -0.0016 0.0285">
+        <inertial pos="0.03547435774 -0.00082788768 0.0003808996" mass="0.0588507" fullinertia="0.00000601573947 0.00001274699945 0.00001234543582 0.00000050770784 -0.00000027839003 -0.0000001608885" />
+        <joint name="right_hand_index_0_joint" axis="0 0 1" range="0 1.57079632" />
+        <geom name="index_0_visual" class="visual" mesh="finger_0" />
+        <geom name="index_0_col" class="finger" mesh="finger_0" />
+        <body name="right_hand_index_1_link" pos="0.0458 0 0">
+          <inertial pos="0.02628192939 -0.00171735242 -0.00010778879" mass="0.02030626" fullinertia="0.00000153561368 0.00000461267817 0.00000386625776 0.0000000342213 -0.00000002549885 0.00000000823881" />
+          <joint name="right_hand_index_1_joint" axis="0 0 1" range="0 1.74532925" />
+          <geom name="index_1_visual" class="visual" mesh="finger_1" />
+          <geom name="index_1_col" class="finger_distal" mesh="finger_1" />
+          <geom name="index_pad_col" class="finger_distal" type="sphere" size="0.006" pos="0.045598 -0.001787 -0.000991" />
+        </body>
+      </body>
+      <body name="right_hand_middle_0_link" pos="0.0777 -0.0016 -0.0285">
+        <inertial pos="0.03547435774 -0.00082788768 0.0003808996" mass="0.0588507" fullinertia="0.00000601573947 0.00001274699945 0.00001234543582 0.00000050770784 -0.00000027839003 -0.0000001608885" />
+        <joint name="right_hand_middle_0_joint" axis="0 0 1" range="0 1.57079632" />
+        <geom name="middle_0_visual" class="visual" mesh="finger_0" />
+        <geom name="middle_0_col" class="finger" mesh="finger_0" />
+        <body name="right_hand_middle_1_link" pos="0.0458 0 0">
+          <inertial pos="0.02628192939 -0.00171735242 -0.00010778879" mass="0.02030626" fullinertia="0.00000153561368 0.00000461267817 0.00000386625776 0.0000000342213 -0.00000002549885 0.00000000823881" />
+          <joint name="right_hand_middle_1_joint" axis="0 0 1" range="0 1.74532925" />
+          <geom name="middle_1_visual" class="visual" mesh="finger_1" />
+          <geom name="middle_1_col" class="finger_distal" mesh="finger_1" />
+          <geom name="middle_pad_col" class="finger_distal" type="sphere" size="0.006" pos="0.045598 -0.001787 -0.000991" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="right_hand_thumb_0_actuator" class="dex3" joint="right_hand_thumb_0_joint" forcerange="-2.45 2.45" />
+    <position name="right_hand_thumb_1_actuator" class="dex3" joint="right_hand_thumb_1_joint" />
+    <position name="right_hand_thumb_2_actuator" class="dex3" joint="right_hand_thumb_2_joint" />
+    <position name="right_hand_index_0_actuator" class="dex3" joint="right_hand_index_0_joint" />
+    <position name="right_hand_index_1_actuator" class="dex3" joint="right_hand_index_1_joint" />
+    <position name="right_hand_middle_0_actuator" class="dex3" joint="right_hand_middle_0_joint" />
+    <position name="right_hand_middle_1_actuator" class="dex3" joint="right_hand_middle_1_joint" />
+  </actuator>
+</mujoco>

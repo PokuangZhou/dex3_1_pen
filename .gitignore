@@ -1,0 +1,73 @@
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+
+# Linter / type checker cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Training outputs
+outputs/
+logs/
+wandb/
+checkpoints/
+
+# Worktrees
+.worktrees/
+
+# Claude
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# Codex
+.codex
+
+# Pixi
+.pixi/
+
+experiments/
+*.npy
+*.npz
+!/src/wuji_mjlab/tasks/pen_spin/config/unitree_dex3/grasp_bank.npz
+*.log
+
+# Model files
+*.pt
+*.ckpt
+*.pth
+*.onnx
+*.pkl
+*.pickle
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+videos/
+
+# Scene files
+*.usd
+
+# MuJoCo
+MUJOCO_LOG.TXT
+
+# GPU cache
+nv_shadercache/

@@ -1,0 +1,9 @@
+third_party/
+assets/generated/
+assets/r1_d/
+assets/models/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.pem
+*.key
